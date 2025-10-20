@@ -327,24 +327,23 @@ class Smartbridge:
                                        'current_state': -1}
 
     @asyncio.coroutine
+    @asyncio.coroutine
     def _load_scenes(self):
         """
         Load the scenes from the Smart Bridge.
 
         Scenes are known as virtual buttons in the SSL LEAP interface.
         """
-        _LOG.debug("Loading scenes from the Smart Bridge")
+        _LOG.debug("Loading scenes")
         self._writer.write({
-            "CommuniqueType": "ReadRequest",
-            "Header": {"Url": "/virtualbutton"}})
+            "CommuniqueType": "ReadRequest", "Header": {"Url": "/virtualbutton"}})
         scene_json = yield from self._reader.read()
         for scene in scene_json['Body']['VirtualButtons']:
             _LOG.debug(scene)
-            if scene['IsProgrammed']:
-                scene_id = scene['href'][scene['href'].rfind('/') + 1:]
-                scene_name = scene['Name']
-                self.scenes[scene_id] = {'scene_id': scene_id,
-                                         'name': scene_name}
+            scene_id = scene['href'][scene['href'].rfind('/') + 1:]
+            scene_name = scene['Name']
+            self.scenes[scene_id] = {'scene_id': scene_id,
+                                    'name': scene_name}
 
     @asyncio.coroutine
     def close(self):
