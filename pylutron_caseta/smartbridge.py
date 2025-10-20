@@ -70,7 +70,8 @@ class Smartbridge:
 
     def get_devices(self):
         """Will return all known devices connected to the Smart Bridge."""
-        return self.devices
+        """TODO: Implement this function"""
+        pass
 
     def get_devices_by_domain(self, domain):
         """
