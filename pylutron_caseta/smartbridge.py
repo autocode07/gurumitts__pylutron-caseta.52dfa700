@@ -125,7 +125,8 @@ class Smartbridge:
 
     def get_scenes(self):
         """Will return all known scenes from the Smart Bridge."""
-        return self.scenes
+        """TODO: Implement this function"""
+        pass
 
     def get_scene_by_id(self, scene_id):
         """
