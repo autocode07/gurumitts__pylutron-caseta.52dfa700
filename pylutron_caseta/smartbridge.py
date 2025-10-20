@@ -347,11 +347,18 @@ class Smartbridge:
                                          'name': scene_name}
 
     @asyncio.coroutine
+    @asyncio.coroutine
     def close(self):
         """Disconnect from the bridge."""
         # make sure the monitor loop isn't going to immediately reconnect
         if (self._monitor_task is not None and
                 not self._monitor_task.cancelled()):
             self._monitor_task.cancel()
-        yield from self._writer.drain()
-        self._writer.close()
+    
+        if self._writer is not None:
+            yield from self._writer.drain()
+            self._writer.close()
+    
+        self.logged_in = False
+        self._reader = None
+        self._writer = None
