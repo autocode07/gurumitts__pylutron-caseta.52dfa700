@@ -97,7 +97,6 @@ class Smartbridge:
 
         :param type_: LEAP device type, e.g. WallSwitch
         """
-        devs = []
         for device_id in self.devices:
             if self.devices[device_id]['type'] == type_:
                 devs.append(self.devices[device_id])
