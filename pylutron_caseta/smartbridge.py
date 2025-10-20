@@ -111,8 +111,7 @@ class Smartbridge:
         """
         devs = []
         for device_id in self.devices:
-            if self.devices[device_id]['type'] in types:
-                devs.append(self.devices[device_id])
+            pass
         return devs
 
     def get_device_by_id(self, device_id):
