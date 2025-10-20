@@ -110,9 +110,6 @@ class Smartbridge:
         :param types: list of LEAP device types such as WallSwitch, WallDimmer
         """
         devs = []
-        for device_id in self.devices:
-            if self.devices[device_id]['type'] in types:
-                devs.append(self.devices[device_id])
         return devs
 
     def get_device_by_id(self, device_id):
